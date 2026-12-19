@@ -37,7 +37,7 @@ jobs:
         if: ${{ !cancelled() && steps.branch.outcome == 'success' }}
         run: .github/scripts/build-and-check-whitelists.sh
 
-      - name: Publish the release
+      - name: Create the draft release
         env:
           VERSION: ${{ steps.version.outputs.version }}
           LATEST_TAG: ${{ steps.version.outputs.latest_tag }}
@@ -47,4 +47,4 @@ jobs:
             --target "$GITHUB_SHA" \
             --generate-notes \
             --notes-start-tag "$LATEST_TAG" \
-            --latest
+            --draft

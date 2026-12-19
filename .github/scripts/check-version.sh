@@ -35,6 +35,9 @@ fi
 if git rev-parse --quiet --verify "refs/tags/$version" >/dev/null; then
   fail "A tag $version already exists."
 fi
+if gh release view "$version" >/dev/null 2>&1; then
+  fail "A release or draft $version already exists. Publish or delete it first."
+fi
 
 # ISO dates compare correctly as strings.
 latest_day_on_earth=$(TZ=Etc/GMT-14 date +%F)
