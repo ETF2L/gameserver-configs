@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Only master can be released
+        id: branch
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/master" ]; then
+            echo "::error::Releases are made from master, not from $GITHUB_REF_NAME."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check that the version was bumped
+        id: version
+        run: .github/scripts/check-version.sh
+
+      - name: Build the archives and check that the whitelists are up to date
+        if: ${{ !cancelled() && steps.branch.outcome == 'success' }}
+        run: .github/scripts/build-and-check-whitelists.sh
+
+      - name: Create the draft release
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          LATEST_TAG: ${{ steps.version.outputs.latest_tag }}
+        run: |
+          gh release create "$VERSION" etf2l_configs.zip etf2l_configs_extra.zip \
+            --title "$VERSION" \
+            --target "$GITHUB_SHA" \
+            --generate-notes \
+            --notes-start-tag "$LATEST_TAG" \
+            --draft

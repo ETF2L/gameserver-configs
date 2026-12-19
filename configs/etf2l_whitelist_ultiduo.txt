@@ -1,4 +1,4 @@
-// Whitelist generated at Fri, 30 Oct 2026 19:09:30 +0100
+// Whitelist generated at Sat, 19 Dec 2026 15:26:57 +0100
 // Whitelist: ETF2L Ultiduo (ID: 18642)
 
 // Share or view this whitelist:
@@ -252,10 +252,11 @@
 	"The Lollichop"							"0"
 	"The Rainblower"						"0"
 
-	//------ Noise making/Explosion on death miscs (Total: 10) ------\\
+	//------ Noise making/Explosion on death miscs (Total: 11) ------\\
 	"Elf-Made Bandanna"						"0"
 	"Jolly Jingler"							"0"
 	"Reindoonibeanie"						"0"
+	"Pestering Jester"						"0"
 	"Seasonal Employee"						"0"
 	"The Bootie Time"						"0"
 	"Elf Defence"							"0"
@@ -264,7 +265,7 @@
 	"The Jingle Belt"						"0"
 	"Elf Care Provider"						"0"
 
-	//--------------------- Taunts (Total: 98) ----------------------\\
+	//--------------------- Taunts (Total: 101) ---------------------\\
 	//_________________________ All classes _________________________\\
 	"Conga Taunt"							"0"
 	"Flippin' Awesome Taunt"					"0"
@@ -275,6 +276,7 @@
 	"Taunt: Flying Colors"						"0"
 	"Taunt: Kazotsky Kick"						"0"
 	"Taunt: Mannrobics"						"0"
+	"Taunt: No Sweat!"						"0"
 	"Taunt: The Fist Bump"						"0"
 	"Taunt: The Scaredy-cat!"					"0"
 	"Taunt: The Victory Lap"					"0"
@@ -347,9 +349,11 @@
 	"Taunt: Texan Trickshot"					"0"
 	"Taunt: Texas Truckin"						"0"
 	"Taunt: Texas Twirl 'Em"					"0"
+	"Taunt: Tex Support"						"0"
 	"Taunt: The Dueling Banjo"					"0"
 	"Taunt: The Jumping Jack"					"0"
 	//____________________________ Medic ____________________________\\
+	"Taunt: Get Well Soon"						"0"
 	"Taunt: Hippocratic Hypocrite"					"0"
 	"Taunt: Surgeon's Squeezebox"					"0"
 	"Taunt: The Mannbulance!"					"0"
